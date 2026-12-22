@@ -1,0 +1,16 @@
+{
+  "name": "Prototype 1 — Learn AI",
+  "short_name": "Prototype 1",
+  "description": "Eye-safe, zero-friction, offline-first interactive AI learning.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4EDE0",
+  "theme_color": "#2D6A58",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "wave1Order": [
+    {
+      "id": "llm-course",
+      "wave": 1,
+      "order": 1,
+      "title": "LLM Course",
+      "url": "https://huggingface.co/learn/llm-course",
+      "license": "Apache-2.0",
+      "chapters": [
+        { "chapter": 1, "title": "Transformer Models", "status": "migrated", "subtopicsTotal": 10, "subtopicsMigrated": 10 },
+        { "chapter": 2, "title": "Using 🤗 Transformers", "status": "pending", "subtopicsTotal": 7, "subtopicsMigrated": 0 },
+        { "chapter": 3, "title": "Fine-tuning a Pretrained Model", "status": "pending", "subtopicsTotal": 5, "subtopicsMigrated": 0 },
+        { "chapter": 4, "title": "Sharing Models and Tokenizers", "status": "pending", "subtopicsTotal": 4, "subtopicsMigrated": 0 },
+        { "chapter": 5, "title": "The 🤗 Datasets Library", "status": "pending", "subtopicsTotal": 5, "subtopicsMigrated": 0 },
+        { "chapter": 6, "title": "The 🤗 Tokenizers Library", "status": "pending", "subtopicsTotal": 7, "subtopicsMigrated": 0 },
+        { "chapter": 7, "title": "Classical NLP Tasks", "status": "pending", "subtopicsTotal": 8, "subtopicsMigrated": 0 },
+        { "chapter": 10, "title": "Curate High-Quality Datasets", "status": "pending", "subtopicsTotal": 5, "subtopicsMigrated": 0 },
+        { "chapter": 11, "title": "Fine-tune Large Language Models", "status": "pending", "subtopicsTotal": 6, "subtopicsMigrated": 0 },
+        { "chapter": 12, "title": "Build Reasoning Models", "status": "pending", "subtopicsTotal": 6, "subtopicsMigrated": 0 }
+      ]
+    },
+    {
+      "id": "agents-course",
+      "wave": 1,
+      "order": 2,
+      "title": "AI Agents Course",
+      "url": "https://huggingface.co/learn/agents-course",
+      "license": "Apache-2.0",
+      "chapters": [
+        { "chapter": 1, "title": "Introduction to Agents", "status": "pending", "subtopicsTotal": 6, "subtopicsMigrated": 0 },
+        { "chapter": 2, "title": "Frameworks (smolagents, LlamaIndex, LangGraph)", "status": "pending", "subtopicsTotal": 4, "subtopicsMigrated": 0 },
+        { "chapter": 3, "title": "Use Case: Agentic RAG", "status": "pending", "subtopicsTotal": 3, "subtopicsMigrated": 0 },
+        { "chapter": 4, "title": "Final Project & Evaluation", "status": "pending", "subtopicsTotal": 3, "subtopicsMigrated": 0 }
+      ]
+    },
+    {
+      "id": "mcp-course",
+      "wave": 1,
+      "order": 3,
+      "title": "Model Context Protocol (MCP) Course",
+      "url": "https://huggingface.co/learn/mcp-course",
+      "license": "Apache-2.0",
+      "chapters": [
+        { "chapter": 1, "title": "MCP Fundamentals & Architecture", "status": "pending", "subtopicsTotal": 6, "subtopicsMigrated": 0 },
+        { "chapter": 2, "title": "End-to-End MCP Application", "status": "pending", "subtopicsTotal": 4, "subtopicsMigrated": 0 },
+        { "chapter": 3, "title": "Custom Workflow Servers", "status": "pending", "subtopicsTotal": 4, "subtopicsMigrated": 0 }
+      ]
+    },
+    {
+      "id": "context-course",
+      "wave": 1,
+      "order": 4,
+      "title": "The Context Course",
+      "url": "https://huggingface.co/learn/context-course",
+      "license": "Apache-2.0",
+      "chapters": [
+        { "chapter": 1, "title": "Agent Skills", "status": "pending", "subtopicsTotal": 4, "subtopicsMigrated": 0 },
+        { "chapter": 2, "title": "Model Context Protocol", "status": "pending", "subtopicsTotal": 4, "subtopicsMigrated": 0 },
+        { "chapter": 3, "title": "Plugins", "status": "pending", "subtopicsTotal": 3, "subtopicsMigrated": 0 },
+        { "chapter": 4, "title": "Sub-agents", "status": "pending", "subtopicsTotal": 3, "subtopicsMigrated": 0 },
+        { "chapter": 5, "title": "Hooks & Nano Harness", "status": "pending", "subtopicsTotal": 4, "subtopicsMigrated": 0 }
+      ]
+    }
+  ]
+}
