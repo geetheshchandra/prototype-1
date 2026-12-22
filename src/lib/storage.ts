@@ -4,6 +4,8 @@ export interface AppProgressState {
   theme: ThemeMode;
   pwmVeilPct: number;
   lens: LensMode;
+  activeCourseId: string;
+  activeChapterNumber: number;
   activeCardIndex: number;
   completedCardIds: string[];
   laptopQueueIds: string[];
@@ -12,7 +14,7 @@ export interface AppProgressState {
   breathCounter: number;
 }
 
-const STORAGE_KEY = "prototype_1_offline_state_v1";
+const STORAGE_KEY = "prototype_1_offline_state_v2";
 
 function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
@@ -22,6 +24,8 @@ export const defaultAppState: AppProgressState = {
   theme: "day",
   pwmVeilPct: 15,
   lens: "intuition",
+  activeCourseId: "llm-course",
+  activeChapterNumber: 1,
   activeCardIndex: 0,
   completedCardIds: [],
   laptopQueueIds: [],

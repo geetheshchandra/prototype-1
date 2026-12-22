@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { LLM_CHAPTER_01_CARDS } from "./data/courses/llm-course/chapter01";
+import {
+  getChapter,
+  getCourse,
+  getNextChapterLocation,
+} from "./data/registry";
 import { InteractiveStage } from "./components/InteractiveStage";
 import { ReferenceSheet } from "./components/ReferenceSheet";
 import { ClosureCard } from "./components/ClosureCard";
@@ -22,15 +26,19 @@ export function App() {
   const [appState, setAppState] = useState<AppProgressState>(() => loadAppState());
   const [navDir, setNavDir] = useState<"next" | "prev">("next");
   const [showClosure, setShowClosure] = useState(false);
+  const [chapterFinished, setChapterFinished] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [chaptersOpen, setChaptersOpen] = useState(false);
   const [blinkToastVisible, setBlinkToastVisible] = useState(false);
   const [speaking, setSpeaking] = useState(false);
 
-  const cards = LLM_CHAPTER_01_CARDS;
+  const currentCourse = getCourse(appState.activeCourseId);
+  const currentChapter = getChapter(currentCourse.id, appState.activeChapterNumber);
+  const cards = currentChapter.cards;
   const safeIndex = Math.min(Math.max(0, appState.activeCardIndex), cards.length - 1);
   const currentCard = cards[safeIndex];
   const currentTheme = THEMES.find((t) => t.id === appState.theme) ?? THEMES[0];
+  const nextChapterLoc = getNextChapterLocation(currentCourse.id, currentChapter.chapterNumber);
 
   useEffect(() => {
     saveAppState(appState);
@@ -72,17 +80,30 @@ export function App() {
   const handleNext = () => {
     stopSpeech();
     setNavDir("next");
-    const nextBreath = (appState.breathCounter + 1) % 3;
     const completed = appState.completedCardIds.includes(currentCard.id)
       ? appState.completedCardIds
       : [...appState.completedCardIds, currentCard.id];
 
+    const isLastInChapter = safeIndex >= cards.length - 1;
+    if (isLastInChapter) {
+      setAppState((prev) => ({
+        ...prev,
+        completedCardIds: completed,
+        breathCounter: 0,
+      }));
+      setChapterFinished(true);
+      setShowClosure(true);
+      return;
+    }
+
+    const nextBreath = (appState.breathCounter + 1) % 3;
     if (nextBreath === 0) {
       setAppState((prev) => ({
         ...prev,
         completedCardIds: completed,
         breathCounter: 0,
       }));
+      setChapterFinished(false);
       setShowClosure(true);
       return;
     }
@@ -91,10 +112,9 @@ export function App() {
       triggerBlinkCue();
     }
 
-    const nextIdx = Math.min(cards.length - 1, safeIndex + 1);
     setAppState((prev) => ({
       ...prev,
-      activeCardIndex: nextIdx,
+      activeCardIndex: safeIndex + 1,
       completedCardIds: completed,
       breathCounter: nextBreath,
     }));
@@ -105,6 +125,7 @@ export function App() {
     setNavDir("prev");
     if (showClosure) {
       setShowClosure(false);
+      setChapterFinished(false);
       return;
     }
     const prevIdx = Math.max(0, safeIndex - 1);
@@ -118,6 +139,28 @@ export function App() {
   const handleKeepExploring = () => {
     setShowClosure(false);
     setNavDir("next");
+    if (chapterFinished) {
+      setChapterFinished(false);
+      if (nextChapterLoc) {
+        setAppState((prev) => ({
+          ...prev,
+          activeCourseId: nextChapterLoc.courseId,
+          activeChapterNumber: nextChapterLoc.chapterNumber,
+          activeCardIndex: 0,
+          breathCounter: 0,
+        }));
+      } else {
+        setAppState((prev) => ({
+          ...prev,
+          activeCourseId: "llm-course",
+          activeChapterNumber: 1,
+          activeCardIndex: 0,
+          breathCounter: 0,
+        }));
+      }
+      return;
+    }
+
     const nextIdx = safeIndex + 1 < cards.length ? safeIndex + 1 : 0;
     setAppState((prev) => ({
       ...prev,
@@ -152,6 +195,14 @@ export function App() {
   const insightText =
     appState.lens === "builder" ? currentCard.builder : currentCard.intuition;
 
+  const nextHookPreview = chapterFinished
+    ? nextChapterLoc
+      ? getChapter(nextChapterLoc.courseId, nextChapterLoc.chapterNumber).cards[0]?.hook
+      : "Wave 1 Complete! Replay from LLM Course Ch 1."
+    : safeIndex + 1 < cards.length
+      ? cards[safeIndex + 1].hook
+      : cards[0].hook;
+
   return (
     <div className={`app-outer ${currentTheme.cls}`}>
       <div className="phone-frame">
@@ -171,7 +222,9 @@ export function App() {
             onClick={() => setChaptersOpen((p) => !p)}
           >
             <span>☰</span>
-            <span>Ch {currentCard.unitCode}</span>
+            <span>
+              {currentCourse.shortTitle.replace(/^\d+\.\s*/, "")} · {currentCard.unitCode}
+            </span>
           </button>
 
           <div className="breath-dots" aria-label="3-Card Breath Progress">
@@ -236,9 +289,13 @@ export function App() {
             <ClosureCard
               activeDaysThisWeek={activeDays}
               laptopQueueCount={appState.laptopQueueIds.length}
-              nextCardHook={
-                safeIndex + 1 < cards.length ? cards[safeIndex + 1].hook : cards[0].hook
+              chapterCompletedTitle={
+                chapterFinished ? `${currentCourse.shortTitle} ${currentChapter.label}` : undefined
               }
+              nextDestinationLabel={
+                chapterFinished && nextChapterLoc ? nextChapterLoc.title : undefined
+              }
+              nextCardHook={nextHookPreview}
               onBackToCards={handlePrev}
               onKeepExploring={handleKeepExploring}
             />
@@ -331,7 +388,11 @@ export function App() {
                     ←
                   </button>
                   <button type="button" className="dock-next-btn" onClick={handleNext}>
-                    {appState.breathCounter === 2 ? "Rest →" : "Next →"}
+                    {safeIndex >= cards.length - 1
+                      ? "Finish Unit →"
+                      : appState.breathCounter === 2
+                        ? "Rest →"
+                        : "Next →"}
                   </button>
                 </div>
               </div>
@@ -339,18 +400,27 @@ export function App() {
           )}
         </main>
 
-        {/* Chapter & Wave 1 Roadmap Drawer */}
+        {/* Wave 1 Course & Chapter Explorer */}
         <ChapterDrawer
+          key={chaptersOpen ? `open-${currentCourse.id}` : "closed"}
           open={chaptersOpen}
-          cards={cards}
+          activeCourseId={currentCourse.id}
+          activeChapterNumber={currentChapter.chapterNumber}
           activeCardIndex={safeIndex}
           completedCardIds={appState.completedCardIds}
           laptopQueueIds={appState.laptopQueueIds}
-          onSelectCard={(idx) => {
+          onSelectLocation={(courseId, chapterNumber, cardIndex) => {
             stopSpeech();
             setShowClosure(false);
-            setNavDir(idx >= safeIndex ? "next" : "prev");
-            setAppState((prev) => ({ ...prev, activeCardIndex: idx }));
+            setChapterFinished(false);
+            setNavDir("next");
+            setAppState((prev) => ({
+              ...prev,
+              activeCourseId: courseId,
+              activeChapterNumber: chapterNumber,
+              activeCardIndex: cardIndex,
+              breathCounter: 0,
+            }));
           }}
           onClose={() => setChaptersOpen(false)}
         />

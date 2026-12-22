@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 interface Props {
   activeDaysThisWeek: number;
   laptopQueueCount: number;
+  chapterCompletedTitle?: string;
+  nextDestinationLabel?: string;
   nextCardHook?: string;
   onBackToCards: () => void;
   onKeepExploring: () => void;
@@ -11,6 +13,8 @@ interface Props {
 export function ClosureCard({
   activeDaysThisWeek,
   laptopQueueCount,
+  chapterCompletedTitle,
+  nextDestinationLabel,
   nextCardHook,
   onBackToCards,
   onKeepExploring,
@@ -43,10 +47,16 @@ export function ClosureCard({
     <div className="card-surface card-surface--next">
       <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: "14px" }}>
-          <span style={{ color: "var(--p-sage)", fontWeight: 600 }}>3-Card Breath Complete</span>
+          <span style={{ color: "var(--p-sage)", fontWeight: 600 }}>
+            {chapterCompletedTitle ? `${chapterCompletedTitle} Complete` : "3-Card Breath Complete"}
+          </span>
           <span style={{ color: "var(--p-muted)" }}>Active: {activeDaysThisWeek} of 7 days</span>
         </div>
-        <h1 className="card-hook">Three ideas unlocked. Rest your eyes.</h1>
+        <h1 className="card-hook">
+          {chapterCompletedTitle
+            ? "Unit complete. Rest your eyes."
+            : "Three ideas unlocked. Rest your eyes."}
+        </h1>
         <p className="insight-text" style={{ color: "var(--p-muted)", fontSize: "16.5px" }}>
           Good place to pause guilt-free ({laptopQueueCount} saved for laptop).
         </p>
@@ -79,7 +89,9 @@ export function ClosureCard({
             style={{ color: "var(--p-amber)" }}
             onClick={() => setSeedOpen((p) => !p)}
           >
-            <span>Next curiosity seed</span>
+            <span>
+              {nextDestinationLabel ? `Next up: ${nextDestinationLabel}` : "Next curiosity seed"}
+            </span>
             <span>{seedOpen ? "▴" : "▾"}</span>
           </button>
           {seedOpen && (
@@ -95,7 +107,7 @@ export function ClosureCard({
           ← Back
         </button>
         <button type="button" className="dock-next-btn" style={{ flex: 1 }} onClick={onKeepExploring}>
-          Keep Exploring →
+          {nextDestinationLabel ? `Start ${nextDestinationLabel} →` : "Keep Exploring →"}
         </button>
       </div>
     </div>
