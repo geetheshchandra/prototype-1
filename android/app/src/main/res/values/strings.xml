@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Prototype 1</string>
+    <string name="title_activity_main">Prototype 1</string>
+    <string name="package_name">com.geetheshchandra.prototype1</string>
+    <string name="custom_url_scheme">com.geetheshchandra.prototype1</string>
+</resources>
