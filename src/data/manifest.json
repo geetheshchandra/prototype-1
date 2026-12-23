@@ -1,25 +1,109 @@
 {
-  "wave1Order": [
+  "waves": [
     {
       "id": "llm-course",
       "wave": 1,
       "order": 1,
       "title": "LLM Course",
-      "url": "https://huggingface.co/learn/llm-course",
       "license": "Apache-2.0",
+      "status": "migrated",
       "chapters": [
-        { "chapter": 1, "title": "Transformer Models", "status": "migrated", "subtopicsTotal": 10, "subtopicsMigrated": 10 },
-        { "chapter": 2, "title": "Using 🤗 Transformers", "status": "migrated", "subtopicsTotal": 9, "subtopicsMigrated": 9 },
-        { "chapter": 3, "title": "Fine-tuning a Pretrained Model", "status": "migrated", "subtopicsTotal": 6, "subtopicsMigrated": 6 },
-        { "chapter": 4, "title": "Sharing Models and Tokenizers", "status": "migrated", "subtopicsTotal": 6, "subtopicsMigrated": 6 },
-        { "chapter": 5, "title": "The 🤗 Datasets Library", "status": "migrated", "subtopicsTotal": 8, "subtopicsMigrated": 8 },
-        { "chapter": 6, "title": "The 🤗 Tokenizers Library", "status": "migrated", "subtopicsTotal": 10, "subtopicsMigrated": 10 },
-        { "chapter": 7, "title": "Classical NLP Tasks", "status": "migrated", "subtopicsTotal": 9, "subtopicsMigrated": 9 },
-        { "chapter": 8, "title": "How to Ask for Help & Debug", "status": "migrated", "subtopicsTotal": 7, "subtopicsMigrated": 7 },
-        { "chapter": 9, "title": "Building and Sharing Demos", "status": "migrated", "subtopicsTotal": 8, "subtopicsMigrated": 8 },
-        { "chapter": 10, "title": "Curate High-Quality Datasets", "status": "migrated", "subtopicsTotal": 6, "subtopicsMigrated": 6 },
-        { "chapter": 11, "title": "Fine-tune Large Language Models", "status": "migrated", "subtopicsTotal": 6, "subtopicsMigrated": 6 },
-        { "chapter": 12, "title": "Build Reasoning Models", "status": "migrated", "subtopicsTotal": 6, "subtopicsMigrated": 6 }
+        {
+          "chapter": 1,
+          "label": "Ch 1",
+          "title": "Transformer Models",
+          "status": "migrated",
+          "cardsCount": 14,
+          "quizzesCount": 11
+        },
+        {
+          "chapter": 2,
+          "label": "Ch 2",
+          "title": "Using 🤗 Transformers",
+          "status": "migrated",
+          "cardsCount": 12,
+          "quizzesCount": 10
+        },
+        {
+          "chapter": 3,
+          "label": "Ch 3",
+          "title": "Fine-Tuning a Pretrained Model",
+          "status": "migrated",
+          "cardsCount": 8,
+          "quizzesCount": 23
+        },
+        {
+          "chapter": 4,
+          "label": "Ch 4",
+          "title": "Sharing Models & Tokenizers",
+          "status": "migrated",
+          "cardsCount": 7,
+          "quizzesCount": 8
+        },
+        {
+          "chapter": 5,
+          "label": "Ch 5",
+          "title": "The 🤗 Datasets Library",
+          "status": "migrated",
+          "cardsCount": 9,
+          "quizzesCount": 10
+        },
+        {
+          "chapter": 6,
+          "label": "Ch 6",
+          "title": "The 🤗 Tokenizers Library",
+          "status": "migrated",
+          "cardsCount": 11,
+          "quizzesCount": 10
+        },
+        {
+          "chapter": 7,
+          "label": "Ch 7",
+          "title": "Classical NLP Tasks",
+          "status": "migrated",
+          "cardsCount": 9,
+          "quizzesCount": 13
+        },
+        {
+          "chapter": 8,
+          "label": "Ch 8",
+          "title": "How to Ask for Help & Debug",
+          "status": "migrated",
+          "cardsCount": 8,
+          "quizzesCount": 8
+        },
+        {
+          "chapter": 9,
+          "label": "Ch 9",
+          "title": "Building & Sharing Demos",
+          "status": "migrated",
+          "cardsCount": 8,
+          "quizzesCount": 10
+        },
+        {
+          "chapter": 10,
+          "label": "Ch 10",
+          "title": "Curate High-Quality Datasets",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 8
+        },
+        {
+          "chapter": 11,
+          "label": "Ch 11",
+          "title": "Fine-Tune Large Language Models",
+          "status": "migrated",
+          "cardsCount": 7,
+          "quizzesCount": 11
+        },
+        {
+          "chapter": 12,
+          "label": "Ch 12",
+          "title": "Build Reasoning Models",
+          "status": "migrated",
+          "cardsCount": 7,
+          "quizzesCount": 10
+        }
       ]
     },
     {
@@ -27,26 +111,75 @@
       "wave": 1,
       "order": 2,
       "title": "AI Agents Course",
-      "url": "https://huggingface.co/learn/agents-course",
       "license": "Apache-2.0",
+      "status": "migrated",
       "chapters": [
-        { "chapter": 1, "title": "Introduction to Agents", "status": "migrated", "subtopicsTotal": 8, "subtopicsMigrated": 8 },
-        { "chapter": 2, "title": "Frameworks (smolagents, LlamaIndex, LangGraph)", "status": "migrated", "subtopicsTotal": 8, "subtopicsMigrated": 8 },
-        { "chapter": 3, "title": "Use Case: Agentic RAG", "status": "migrated", "subtopicsTotal": 4, "subtopicsMigrated": 4 },
-        { "chapter": 4, "title": "Final Project, Evals & Bonus Units", "status": "migrated", "subtopicsTotal": 5, "subtopicsMigrated": 5 }
+        {
+          "chapter": 1,
+          "label": "Unit 1",
+          "title": "Introduction to Agents",
+          "status": "migrated",
+          "cardsCount": 8,
+          "quizzesCount": 16
+        },
+        {
+          "chapter": 2,
+          "label": "Unit 2",
+          "title": "Frameworks (smolagents, LlamaIndex, LangGraph)",
+          "status": "migrated",
+          "cardsCount": 8,
+          "quizzesCount": 19
+        },
+        {
+          "chapter": 3,
+          "label": "Unit 3",
+          "title": "Use Case: Agentic RAG",
+          "status": "migrated",
+          "cardsCount": 4,
+          "quizzesCount": 4
+        },
+        {
+          "chapter": 4,
+          "label": "Unit 4",
+          "title": "Final Project, Evals & Bonus",
+          "status": "migrated",
+          "cardsCount": 5,
+          "quizzesCount": 5
+        }
       ]
     },
     {
       "id": "mcp-course",
       "wave": 1,
       "order": 3,
-      "title": "Model Context Protocol (MCP) Course",
-      "url": "https://huggingface.co/learn/mcp-course",
+      "title": "Model Context Protocol (MCP)",
       "license": "Apache-2.0",
+      "status": "migrated",
       "chapters": [
-        { "chapter": 1, "title": "MCP Fundamentals & Architecture", "status": "migrated", "subtopicsTotal": 11, "subtopicsMigrated": 11 },
-        { "chapter": 2, "title": "End-to-End MCP Application", "status": "migrated", "subtopicsTotal": 7, "subtopicsMigrated": 7 },
-        { "chapter": 3, "title": "Custom Workflow Servers & PR Agent", "status": "migrated", "subtopicsTotal": 8, "subtopicsMigrated": 8 }
+        {
+          "chapter": 1,
+          "label": "Unit 1",
+          "title": "MCP Fundamentals & Architecture",
+          "status": "migrated",
+          "cardsCount": 11,
+          "quizzesCount": 10
+        },
+        {
+          "chapter": 2,
+          "label": "Unit 2",
+          "title": "End-to-End MCP Application",
+          "status": "migrated",
+          "cardsCount": 7,
+          "quizzesCount": 0
+        },
+        {
+          "chapter": 3,
+          "label": "Unit 3",
+          "title": "Custom Workflow Servers & PR Agent",
+          "status": "migrated",
+          "cardsCount": 8,
+          "quizzesCount": 13
+        }
       ]
     },
     {
@@ -54,14 +187,537 @@
       "wave": 1,
       "order": 4,
       "title": "The Context Course",
-      "url": "https://huggingface.co/learn/context-course",
       "license": "Apache-2.0",
+      "status": "migrated",
       "chapters": [
-        { "chapter": 1, "title": "Agent Skills", "status": "migrated", "subtopicsTotal": 7, "subtopicsMigrated": 7 },
-        { "chapter": 2, "title": "Model Context Protocol", "status": "migrated", "subtopicsTotal": 8, "subtopicsMigrated": 8 },
-        { "chapter": 3, "title": "Plugins", "status": "migrated", "subtopicsTotal": 6, "subtopicsMigrated": 6 },
-        { "chapter": 4, "title": "Sub-agents", "status": "migrated", "subtopicsTotal": 6, "subtopicsMigrated": 6 },
-        { "chapter": 5, "title": "Hooks & Nano Harness", "status": "migrated", "subtopicsTotal": 8, "subtopicsMigrated": 8 }
+        {
+          "chapter": 1,
+          "label": "Unit 1",
+          "title": "Agent Skills",
+          "status": "migrated",
+          "cardsCount": 7,
+          "quizzesCount": 10
+        },
+        {
+          "chapter": 2,
+          "label": "Unit 2",
+          "title": "Model Context Protocol",
+          "status": "migrated",
+          "cardsCount": 8,
+          "quizzesCount": 13
+        },
+        {
+          "chapter": 3,
+          "label": "Unit 3",
+          "title": "Plugins",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 10
+        },
+        {
+          "chapter": 4,
+          "label": "Unit 4",
+          "title": "Sub-agents",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 10
+        },
+        {
+          "chapter": 5,
+          "label": "Unit 5",
+          "title": "Hooks & Nano Harness",
+          "status": "migrated",
+          "cardsCount": 8,
+          "quizzesCount": 15
+        }
+      ]
+    },
+    {
+      "id": "smol-course",
+      "wave": 2,
+      "order": 5,
+      "title": "a smol course",
+      "license": "Apache-2.0",
+      "status": "migrated",
+      "chapters": [
+        {
+          "chapter": 1,
+          "label": "Unit 1",
+          "title": "Instruction Tuning",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 4
+        },
+        {
+          "chapter": 2,
+          "label": "Unit 2",
+          "title": "Preference Alignment",
+          "status": "migrated",
+          "cardsCount": 4,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 3,
+          "label": "Unit 3",
+          "title": "Vision Language Models",
+          "status": "migrated",
+          "cardsCount": 4,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 4,
+          "label": "Unit 4",
+          "title": "Model Evaluation",
+          "status": "migrated",
+          "cardsCount": 1,
+          "quizzesCount": 2
+        }
+      ]
+    },
+    {
+      "id": "training-agents-course",
+      "wave": 2,
+      "order": 6,
+      "title": "Training Agents Course",
+      "license": "Apache-2.0",
+      "status": "migrated",
+      "chapters": [
+        {
+          "chapter": 1,
+          "label": "Unit 1",
+          "title": "Foundations: Training an Agent",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 8
+        },
+        {
+          "chapter": 2,
+          "label": "Unit 2",
+          "title": "SFT on Agent Traces",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 5
+        }
+      ]
+    },
+    {
+      "id": "diffusion-course",
+      "wave": 2,
+      "order": 7,
+      "title": "Diffusion Course",
+      "license": "Apache-2.0",
+      "status": "migrated",
+      "chapters": [
+        {
+          "chapter": 1,
+          "label": "Unit 1",
+          "title": "Introduction to Diffusion Models",
+          "status": "migrated",
+          "cardsCount": 4,
+          "quizzesCount": 4
+        },
+        {
+          "chapter": 2,
+          "label": "Unit 2",
+          "title": "Fine-Tuning, Guidance & Conditioning",
+          "status": "migrated",
+          "cardsCount": 4,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 3,
+          "label": "Unit 3",
+          "title": "Stable Diffusion",
+          "status": "migrated",
+          "cardsCount": 4,
+          "quizzesCount": 4
+        },
+        {
+          "chapter": 4,
+          "label": "Unit 4",
+          "title": "Going Further with Diffusion Models",
+          "status": "migrated",
+          "cardsCount": 3,
+          "quizzesCount": 3
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-course",
+      "wave": 2,
+      "order": 8,
+      "title": "Community Computer Vision Course",
+      "license": "Apache-2.0",
+      "status": "migrated",
+      "chapters": [
+        {
+          "chapter": 1,
+          "label": "Unit 1",
+          "title": "Fundamentals of Computer Vision",
+          "status": "migrated",
+          "cardsCount": 3,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 2,
+          "label": "Unit 2",
+          "title": "Convolutional Neural Networks (CNNs)",
+          "status": "migrated",
+          "cardsCount": 3,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 3,
+          "label": "Unit 3",
+          "title": "Vision Transformers",
+          "status": "migrated",
+          "cardsCount": 3,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 4,
+          "label": "Unit 4",
+          "title": "Multimodal Models",
+          "status": "migrated",
+          "cardsCount": 3,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 5,
+          "label": "Unit 5",
+          "title": "Generative Models",
+          "status": "migrated",
+          "cardsCount": 3,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 6,
+          "label": "Unit 6",
+          "title": "Basic Computer Vision Tasks",
+          "status": "migrated",
+          "cardsCount": 2,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 7,
+          "label": "Unit 7",
+          "title": "Video and Video Processing",
+          "status": "migrated",
+          "cardsCount": 2,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 8,
+          "label": "Unit 8",
+          "title": "3D Vision, Scene Rendering & Reconstruction",
+          "status": "migrated",
+          "cardsCount": 3,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 9,
+          "label": "Unit 9",
+          "title": "Model Optimization",
+          "status": "migrated",
+          "cardsCount": 2,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 10,
+          "label": "Unit 10",
+          "title": "Synthetic Data Creation",
+          "status": "migrated",
+          "cardsCount": 2,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 11,
+          "label": "Unit 11",
+          "title": "Zero Shot Computer Vision",
+          "status": "migrated",
+          "cardsCount": 2,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 12,
+          "label": "Unit 12",
+          "title": "Ethics and Biases in Computer Vision",
+          "status": "migrated",
+          "cardsCount": 2,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 13,
+          "label": "Unit 13",
+          "title": "Outlook and Emerging Trends",
+          "status": "migrated",
+          "cardsCount": 2,
+          "quizzesCount": 3
+        }
+      ]
+    },
+    {
+      "id": "audio-course",
+      "wave": 2,
+      "order": 9,
+      "title": "Audio Course",
+      "license": "Apache-2.0",
+      "status": "migrated",
+      "chapters": [
+        {
+          "chapter": 1,
+          "label": "Unit 1",
+          "title": "Working with Audio Data",
+          "status": "migrated",
+          "cardsCount": 4,
+          "quizzesCount": 7
+        },
+        {
+          "chapter": 2,
+          "label": "Unit 2",
+          "title": "A Gentle Introduction to Audio Applications",
+          "status": "migrated",
+          "cardsCount": 3,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 3,
+          "label": "Unit 3",
+          "title": "Transformer Architectures for Audio",
+          "status": "migrated",
+          "cardsCount": 4,
+          "quizzesCount": 7
+        },
+        {
+          "chapter": 4,
+          "label": "Unit 4",
+          "title": "Build a Music Genre Classifier",
+          "status": "migrated",
+          "cardsCount": 3,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 5,
+          "label": "Unit 5",
+          "title": "Automatic Speech Recognition",
+          "status": "migrated",
+          "cardsCount": 3,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 6,
+          "label": "Unit 6",
+          "title": "From Text to Speech",
+          "status": "migrated",
+          "cardsCount": 3,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 7,
+          "label": "Unit 7",
+          "title": "Putting It All Together",
+          "status": "migrated",
+          "cardsCount": 3,
+          "quizzesCount": 3
+        }
+      ]
+    },
+    {
+      "id": "deep-rl-course",
+      "wave": 3,
+      "order": 10,
+      "title": "Deep RL Course",
+      "license": "Apache-2.0",
+      "status": "migrated",
+      "chapters": [
+        {
+          "chapter": 1,
+          "label": "Unit 1",
+          "title": "Introduction to Deep Reinforcement Learning",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 8
+        },
+        {
+          "chapter": 2,
+          "label": "Unit 2",
+          "title": "Introduction to Q-Learning",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 12
+        },
+        {
+          "chapter": 3,
+          "label": "Unit 3",
+          "title": "Deep Q-Learning with Atari Games",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 6
+        },
+        {
+          "chapter": 4,
+          "label": "Unit 4",
+          "title": "Policy Gradient with PyTorch",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 4
+        },
+        {
+          "chapter": 5,
+          "label": "Unit 5",
+          "title": "Introduction to Unity ML-Agents",
+          "status": "migrated",
+          "cardsCount": 5,
+          "quizzesCount": 3
+        },
+        {
+          "chapter": 6,
+          "label": "Unit 6",
+          "title": "Actor-Critic Methods with Robotics",
+          "status": "migrated",
+          "cardsCount": 5,
+          "quizzesCount": 4
+        },
+        {
+          "chapter": 7,
+          "label": "Unit 7",
+          "title": "Multi-Agents & AI vs. AI",
+          "status": "migrated",
+          "cardsCount": 5,
+          "quizzesCount": 6
+        },
+        {
+          "chapter": 8,
+          "label": "Unit 8",
+          "title": "Proximal Policy Optimization (PPO) & Doom",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 5
+        },
+        {
+          "chapter": 9,
+          "label": "Bonus",
+          "title": "Huggy, Optuna, Advanced RL & Godot Imitation",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 5
+        }
+      ]
+    },
+    {
+      "id": "robotics-course",
+      "wave": 3,
+      "order": 11,
+      "title": "Robotics Course (LeRobot)",
+      "license": "Apache-2.0",
+      "status": "migrated",
+      "chapters": [
+        {
+          "chapter": 1,
+          "label": "Unit 1",
+          "title": "Robot Learning & LeRobot Ecosystem",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 11
+        },
+        {
+          "chapter": 2,
+          "label": "Unit 2",
+          "title": "Classical Robotics & Limitations",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 9
+        },
+        {
+          "chapter": 3,
+          "label": "Unit 3",
+          "title": "Teleoperation & Data Collection",
+          "status": "migrated",
+          "cardsCount": 5,
+          "quizzesCount": 5
+        },
+        {
+          "chapter": 4,
+          "label": "Unit 4",
+          "title": "Imitation Learning: ACT & Diffusion Policy",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 5
+        },
+        {
+          "chapter": 5,
+          "label": "Unit 5",
+          "title": "Vision-Language-Action Models (VLAs)",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 5
+        },
+        {
+          "chapter": 6,
+          "label": "Unit 6",
+          "title": "Evaluation, Deployment & RL Finetuning",
+          "status": "migrated",
+          "cardsCount": 5,
+          "quizzesCount": 5
+        }
+      ]
+    },
+    {
+      "id": "ai-cookbook",
+      "wave": 3,
+      "order": 12,
+      "title": "Open-Source AI Cookbook",
+      "license": "Apache-2.0",
+      "status": "migrated",
+      "chapters": [
+        {
+          "chapter": 1,
+          "label": "Unit 1",
+          "title": "RAG & Semantic Search Recipes",
+          "status": "migrated",
+          "cardsCount": 5,
+          "quizzesCount": 5
+        },
+        {
+          "chapter": 2,
+          "label": "Unit 2",
+          "title": "Structured Generation & Extraction",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 5
+        },
+        {
+          "chapter": 3,
+          "label": "Unit 3",
+          "title": "AI Agents & Multi-Agent Recipes",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 5
+        },
+        {
+          "chapter": 4,
+          "label": "Unit 4",
+          "title": "Vision, Diffusion & Multimodal Recipes",
+          "status": "migrated",
+          "cardsCount": 6,
+          "quizzesCount": 5
+        },
+        {
+          "chapter": 5,
+          "label": "Unit 5",
+          "title": "Fine-Tuning, Synthetic Data & Reasoning",
+          "status": "migrated",
+          "cardsCount": 5,
+          "quizzesCount": 5
+        },
+        {
+          "chapter": 6,
+          "label": "Unit 6",
+          "title": "Evaluation, Observability & Serving",
+          "status": "migrated",
+          "cardsCount": 5,
+          "quizzesCount": 5
+        }
       ]
     }
   ]

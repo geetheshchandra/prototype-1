@@ -28,6 +28,15 @@ import { CONTEXT_UNIT_03_CARDS } from "./courses/context-course/unit03";
 import { CONTEXT_UNIT_04_CARDS } from "./courses/context-course/unit04";
 import { CONTEXT_UNIT_05_CARDS } from "./courses/context-course/unit05";
 
+import { SMOL_CHAPTERS } from "./courses/smol-course";
+import { TRAINING_AGENTS_CHAPTERS } from "./courses/training-agents-course";
+import { DIFFUSION_CHAPTERS } from "./courses/diffusion-course";
+import { CV_CHAPTERS } from "./courses/computer-vision-course";
+import { AUDIO_CHAPTERS } from "./courses/audio-course";
+import { DEEP_RL_CHAPTERS } from "./courses/deep-rl-course";
+import { ROBOTICS_CHAPTERS } from "./courses/robotics-course";
+import { COOKBOOK_CHAPTERS } from "./courses/ai-cookbook";
+
 export interface ChapterEntry {
   chapterNumber: number;
   label: string;
@@ -37,15 +46,18 @@ export interface ChapterEntry {
 
 export interface CourseEntry {
   id: string;
+  wave: 1 | 2 | 3;
   order: number;
   shortTitle: string;
   title: string;
   chapters: ChapterEntry[];
 }
 
-export const WAVE1_COURSES: CourseEntry[] = [
+export const ALL_COURSES: CourseEntry[] = [
+  // Wave 1 — Core AI & Agents Stack
   {
     id: "llm-course",
+    wave: 1,
     order: 1,
     shortTitle: "1. LLM",
     title: "LLM Course",
@@ -66,6 +78,7 @@ export const WAVE1_COURSES: CourseEntry[] = [
   },
   {
     id: "agents-course",
+    wave: 1,
     order: 2,
     shortTitle: "2. Agents",
     title: "AI Agents Course",
@@ -78,6 +91,7 @@ export const WAVE1_COURSES: CourseEntry[] = [
   },
   {
     id: "mcp-course",
+    wave: 1,
     order: 3,
     shortTitle: "3. MCP",
     title: "Model Context Protocol (MCP)",
@@ -89,6 +103,7 @@ export const WAVE1_COURSES: CourseEntry[] = [
   },
   {
     id: "context-course",
+    wave: 1,
     order: 4,
     shortTitle: "4. Context",
     title: "The Context Course",
@@ -100,14 +115,82 @@ export const WAVE1_COURSES: CourseEntry[] = [
       { chapterNumber: 5, label: "Unit 5", title: "Hooks & Nano Harness", cards: CONTEXT_UNIT_05_CARDS },
     ],
   },
+
+  // Wave 2 — Post-Training & Multimodality
+  {
+    id: "smol-course",
+    wave: 2,
+    order: 5,
+    shortTitle: "5. Smol",
+    title: "a smol course",
+    chapters: SMOL_CHAPTERS,
+  },
+  {
+    id: "training-agents-course",
+    wave: 2,
+    order: 6,
+    shortTitle: "6. Train Agents",
+    title: "Training Agents Course",
+    chapters: TRAINING_AGENTS_CHAPTERS,
+  },
+  {
+    id: "diffusion-course",
+    wave: 2,
+    order: 7,
+    shortTitle: "7. Diffusion",
+    title: "Diffusion Course",
+    chapters: DIFFUSION_CHAPTERS,
+  },
+  {
+    id: "computer-vision-course",
+    wave: 2,
+    order: 8,
+    shortTitle: "8. Vision",
+    title: "Community Computer Vision Course",
+    chapters: CV_CHAPTERS,
+  },
+  {
+    id: "audio-course",
+    wave: 2,
+    order: 9,
+    shortTitle: "9. Audio",
+    title: "Audio Course",
+    chapters: AUDIO_CHAPTERS,
+  },
+
+  // Wave 3 — RL, Robotics & Applied Recipes
+  {
+    id: "deep-rl-course",
+    wave: 3,
+    order: 10,
+    shortTitle: "10. Deep RL",
+    title: "Deep RL Course",
+    chapters: DEEP_RL_CHAPTERS,
+  },
+  {
+    id: "robotics-course",
+    wave: 3,
+    order: 11,
+    shortTitle: "11. Robotics",
+    title: "Robotics Course (LeRobot)",
+    chapters: ROBOTICS_CHAPTERS,
+  },
+  {
+    id: "ai-cookbook",
+    wave: 3,
+    order: 12,
+    shortTitle: "12. Cookbook",
+    title: "Open-Source AI Cookbook",
+    chapters: COOKBOOK_CHAPTERS,
+  },
 ];
 
-export const ALL_WAVE1_CARDS: LearningCard[] = WAVE1_COURSES.flatMap((course) =>
+export const ALL_CARDS: LearningCard[] = ALL_COURSES.flatMap((course) =>
   course.chapters.flatMap((ch) => ch.cards)
 );
 
 export function getCourse(courseId: string): CourseEntry {
-  return WAVE1_COURSES.find((c) => c.id === courseId) ?? WAVE1_COURSES[0];
+  return ALL_COURSES.find((c) => c.id === courseId) ?? ALL_COURSES[0];
 }
 
 export function getChapter(courseId: string, chapterNumber: number): ChapterEntry {
@@ -119,9 +202,9 @@ export function getNextChapterLocation(
   courseId: string,
   chapterNumber: number
 ): { courseId: string; chapterNumber: number; title: string; courseTitle: string } | null {
-  const cIdx = WAVE1_COURSES.findIndex((c) => c.id === courseId);
+  const cIdx = ALL_COURSES.findIndex((c) => c.id === courseId);
   if (cIdx === -1) return null;
-  const course = WAVE1_COURSES[cIdx];
+  const course = ALL_COURSES[cIdx];
   const chIdx = course.chapters.findIndex((ch) => ch.chapterNumber === chapterNumber);
   if (chIdx !== -1 && chIdx + 1 < course.chapters.length) {
     const nextCh = course.chapters[chIdx + 1];
@@ -132,8 +215,8 @@ export function getNextChapterLocation(
       courseTitle: course.title,
     };
   }
-  if (cIdx + 1 < WAVE1_COURSES.length) {
-    const nextCourse = WAVE1_COURSES[cIdx + 1];
+  if (cIdx + 1 < ALL_COURSES.length) {
+    const nextCourse = ALL_COURSES[cIdx + 1];
     const firstCh = nextCourse.chapters[0];
     return {
       courseId: nextCourse.id,
