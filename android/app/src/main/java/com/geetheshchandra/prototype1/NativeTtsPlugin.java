@@ -8,6 +8,8 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
@@ -17,6 +19,7 @@ public class NativeTtsPlugin extends Plugin {
   private boolean ttsReady = false;
   private String pendingText = null;
   private float pendingRate = 0.96f;
+  private String lastUtteranceId = null;
 
   @Override
   public void load() {
@@ -37,9 +40,11 @@ public class NativeTtsPlugin extends Plugin {
 
           @Override
           public void onDone(String utteranceId) {
-            JSObject ret = new JSObject();
-            ret.put("utteranceId", utteranceId);
-            notifyListeners("ttsDone", ret);
+            if (lastUtteranceId != null && lastUtteranceId.equals(utteranceId)) {
+              JSObject ret = new JSObject();
+              ret.put("utteranceId", utteranceId);
+              notifyListeners("ttsDone", ret);
+            }
           }
 
           @Override
@@ -60,12 +65,36 @@ public class NativeTtsPlugin extends Plugin {
     });
   }
 
+  private List<String> splitChunks(String text, int maxLen) {
+    List<String> chunks = new ArrayList<>();
+    int start = 0;
+    while (start < text.length()) {
+      int end = Math.min(text.length(), start + maxLen);
+      if (end < text.length()) {
+        int space = text.lastIndexOf(' ', end);
+        if (space > start) end = space + 1;
+      }
+      chunks.add(text.substring(start, end).trim());
+      start = end;
+    }
+    return chunks;
+  }
+
   private void speakInternal(String text, float rate) {
     if (tts == null || !ttsReady) return;
     tts.setSpeechRate(rate);
-    String utteranceId = UUID.randomUUID().toString();
-    Bundle params = new Bundle();
-    tts.speak(text, TextToSpeech.QUEUE_FLUSH, params, utteranceId);
+    List<String> chunks = splitChunks(text, 3200);
+    for (int i = 0; i < chunks.size(); i++) {
+      String chunk = chunks.get(i);
+      if (chunk.isEmpty()) continue;
+      String utteranceId = UUID.randomUUID().toString();
+      if (i == chunks.size() - 1) {
+        lastUtteranceId = utteranceId;
+      }
+      Bundle params = new Bundle();
+      int queueMode = i == 0 ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD;
+      tts.speak(chunk, queueMode, params, utteranceId);
+    }
   }
 
   @PluginMethod
@@ -97,6 +126,7 @@ public class NativeTtsPlugin extends Plugin {
   @PluginMethod
   public void stop(PluginCall call) {
     pendingText = null;
+    lastUtteranceId = null;
     if (tts != null && ttsReady) {
       tts.stop();
     }

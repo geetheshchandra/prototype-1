@@ -27,10 +27,10 @@ public class MainActivity extends BridgeActivity {
         return WindowInsetsCompat.CONSUMED;
       });
       ViewCompat.requestApplyInsets(contentView);
+      contentView.post(() -> applySystemBarsAppearance(true, "#F4EDE0"));
+    } else {
+      applySystemBarsAppearance(true, "#F4EDE0");
     }
-
-    // Default to Day Paper appearance (warm cream background + dark status bar icons)
-    applySystemBarsAppearance(true, "#F4EDE0");
   }
 
   public void applySystemBarsAppearance(boolean isLightBackground, String bgHex) {
@@ -43,8 +43,9 @@ public class MainActivity extends BridgeActivity {
     if (contentView != null) {
       contentView.setBackgroundColor(parsedColor);
     }
-    window.setStatusBarColor(parsedColor);
-    window.setNavigationBarColor(parsedColor);
+    if (getBridge() != null && getBridge().getWebView() != null) {
+      getBridge().getWebView().setBackgroundColor(parsedColor);
+    }
 
     WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, decorView);
     if (controller != null) {
