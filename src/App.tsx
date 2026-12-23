@@ -14,6 +14,7 @@ import {
   saveAppState,
   type AppProgressState,
 } from "./lib/storage";
+import { speakText, stopSpeech as stopNativeSpeech, syncSystemBars } from "./lib/nativeBridge";
 import type { ThemeMode } from "./types/curriculum";
 
 const THEMES: { id: ThemeMode; cls: string; icon: string; label: string }[] = [
@@ -44,26 +45,22 @@ export function App() {
     saveAppState(appState);
   }, [appState]);
 
+  useEffect(() => {
+    syncSystemBars(appState.theme);
+  }, [appState.theme]);
+
   const stopSpeech = () => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    stopNativeSpeech();
     setSpeaking(false);
   };
 
   const toggleSpeak = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
     if (speaking) {
-      setSpeaking(false);
+      stopSpeech();
       return;
     }
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.rate = 0.96;
-    utter.onend = () => setSpeaking(false);
-    utter.onerror = () => setSpeaking(false);
     setSpeaking(true);
-    window.speechSynthesis.speak(utter);
+    void speakText(text, () => setSpeaking(false));
   };
 
   const triggerBlinkCue = () => {
